@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             BackgroundColor="#F7F1E3"
+             Title="Lista zakupów">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <Frame BackgroundColor="Black" CornerRadius="15" Padding="15" Margin="10">
+                <Label Text="Lista zakupów"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       FontSize="25"/>
+            </Frame>
+
+            <Label Text="Nowy produkt:" TextColor="Black" FontAttributes="Bold"/>
+
+            <Frame CornerRadius="15" BackgroundColor="White">
+                <Entry x:Name="ProductEntry"
+                       Placeholder="Wpisz nazwę produktu"
+                       TextColor="Black"/>
+            </Frame>
+
+            <Label Text="Kategoria:" TextColor="Black" FontAttributes="Bold"/>
+
+            <Frame CornerRadius="15" BackgroundColor="White">
+                <Picker x:Name="CategoryPicker"
+                        SelectedIndex="0"
+                        TextColor="Black">
+                    <Picker.Items>
+                        <x:String>Spożywcze</x:String>
+                        <x:String>Dom</x:String>
+                        <x:String>Inne</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Frame>
+
+            <Label x:Name="ErrorLabel"
+                   Text=""
+                   TextColor="Red"
+                   FontSize="12"/>
+
+            <Button Text="DODAJ"
+                    BackgroundColor="#09847A"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnAddClicked"/>
+
+            <CollectionView x:Name="ItemsCollectionView"
+                            HeightRequest="200">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Lista jest pusta"
+                           HorizontalOptions="Center"
+                           TextColor="#777"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="5" Padding="10" BackgroundColor="White">
+                            <Label Text="{Binding}" TextColor="Black"/>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <Label x:Name="CountLabel"
+                   Text="Liczba pozycji: 0"
+                   FontAttributes="Bold"
+                   TextColor="#2D3436"/>
+
+            <Button Text="WYCZYŚĆ"
+                    BackgroundColor="#d63031"
+                    TextColor="White"
+                    Clicked="OnClearClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
